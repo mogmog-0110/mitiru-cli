@@ -12,8 +12,8 @@ type RenderSection struct {
 	// Needs は mitiru_host --render-features の key (例 "oit", "render_scale")。名前の検査は組むときに、
 	// pin した engine の機能の表で行う。
 	Needs []string `toml:"needs"`
-	// NeedsSet は needs を書いたか。書かなければ DLL に宣言を埋めず、host は今までの時期に全部を作る。
-	// 空の配列 (needs = []) は「何も宣言しない」で、重い機能を作らない。
+	// NeedsSet は needs を書いたか。書かなければ DLL に宣言を埋めない。engine 0.55.0 からの host は、宣言の無い DLL と
+	// 空の配列 (needs = []) を同じに扱い、重い機能を作らない (0.54.0 までは宣言の無い DLL に全部を作った)。
 	NeedsSet bool `toml:"-"`
 }
 

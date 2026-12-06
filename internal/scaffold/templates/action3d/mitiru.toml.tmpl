@@ -22,6 +22,10 @@ backend = "auto"
 # online = オンライン協力プレイ (mitiru_host --net と hud.net*。engine を GekkoNet 付きで作る)
 features = ["nav"]
 
+[render]
+# 基本の機能のほかに作る 3D 描画の機能。書いた物だけを作る
+needs = ["sky_atmosphere", "clod"]
+
 [nav]
 # ビルドの一工程で、このメッシュから assets/level.navmesh を焼いて DLL の隣に置く
 source = "assets/level.obj"
