@@ -236,11 +236,11 @@ func checkDistBundle(bundleRoot, shotOut string, run distCheckRun) error {
 	}
 	if res.Shot != "" {
 		if blank, berr := isBlankImage(res.Shot); berr == nil && blank {
-			res.Problems = append(res.Problems, "撮った絵が 1 色だけで、何も描かれていません ("+res.Shot+")。")
+			res.Problems = append(res.Problems, "撮った画像が 1 色だけで、何も描かれていません ("+res.Shot+")。")
 		}
 		fmt.Printf("最後のフレームを %s に保存しました (ログは %s です)。\n", res.Shot, res.Log)
 	} else {
-		res.Problems = append(res.Problems, "絵を 1 枚も撮れませんでした。")
+		res.Problems = append(res.Problems, "画像を 1 枚も撮れませんでした。")
 	}
 	if len(res.Problems) > 0 {
 		return fmt.Errorf("配布物に欠けているものがあります。\n  %s", strings.Join(res.Problems, "\n  "))

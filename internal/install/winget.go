@@ -27,7 +27,7 @@ func installBuildTools(opts Options) error {
 	}
 
 	fmt.Fprintf(detailWriter(opts), "  winget %s\n", quoteArgs(args))
-	fmt.Fprintln(opts.Stdout, "  UAC の確認が出ます。Visual Studio Installer が別の窓で進み、5〜15 分かかります。")
+	fmt.Fprintln(opts.Stdout, "  UAC の確認が出ます。Visual Studio Installer が別のウィンドウで進み、5〜15 分かかります。")
 
 	if opts.DryRun {
 		fmt.Fprintln(opts.Stdout, "  [dry-run] skipped")

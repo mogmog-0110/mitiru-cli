@@ -414,7 +414,7 @@ func runInspectAll(pid int) error {
 		cmd.Stderr = os.Stderr
 		cmd.Dir = filepath.Dir(exePath)
 		if err := cmd.Start(); err != nil {
-			fmt.Fprintf(os.Stderr, "%s の窓を開けませんでした (%v)。\n", name, err)
+			fmt.Fprintf(os.Stderr, "%s のウィンドウを開けませんでした (%v)。\n", name, err)
 			continue
 		}
 		launched++
@@ -423,10 +423,10 @@ func runInspectAll(pid int) error {
 	}
 
 	if launched == 0 {
-		return fmt.Errorf("調べる窓を 1 つも開けませんでした。")
+		return fmt.Errorf("調べるウィンドウを 1 つも開けませんでした。")
 	}
 	if launched < len(allInspectables) {
-		fmt.Printf("%d 個のうち %d 個の窓を開きました。\n", len(allInspectables), launched)
+		fmt.Printf("%d 個のうち %d 個のウィンドウを開きました。\n", len(allInspectables), launched)
 	}
 	return nil
 }

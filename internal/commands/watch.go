@@ -361,7 +361,7 @@ func (s *gameState) firstBuildAndLaunch() error {
 	if runInspectPage != "" {
 		insp, err := startInspectorChild(cmd.Process.Pid, runInspectPage)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "--inspect の窓を開けませんでした。%v。\n", err)
+			fmt.Fprintf(os.Stderr, "--inspect のウィンドウを開けませんでした。%v。\n", err)
 		} else {
 			s.mu.Lock()
 			s.insp = insp

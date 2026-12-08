@@ -81,7 +81,7 @@ func runNew(name string) error {
 	fmt.Printf("%s を作りました。cd %s で移ってから、次のどれかを実行してください。\n\n", dstDir, name)
 	fmt.Println("  mitiru run            ビルドして起動します。初回はエンジンのコンパイルに 5〜10 分かかり、2 回目からは数秒です。")
 	fmt.Println("  mitiru watch          src/ を保存するたびにビルドし直し、動いているゲームに反映します。")
-	fmt.Println("  mitiru run --inspect  ゲームと一緒に調べる窓を開きます。--inspect perf のように窓を選べます。")
+	fmt.Println("  mitiru run --inspect  ゲームと一緒に調べるウィンドウを開きます。--inspect perf のようにウィンドウを選べます。")
 	fmt.Println()
 	fmt.Println("うまく動かないときは、mitiru doctor で必要な道具がそろっているか確かめてください。")
 	return nil

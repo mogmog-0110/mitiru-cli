@@ -96,12 +96,12 @@ inspector; a window name selects another tool:
 
   mitiru run --inspect             # gameplay inspector
   mitiru run --inspect perf        # performance window
-  mitiru run --inspect rewind      # 巻き戻し窓 (past-frame rewind)
+  mitiru run --inspect rewind      # 巻き戻しウィンドウ (past-frame rewind)
   mitiru run --inspect story       # cutscene / dialogue / flags / quests
                                    # (perf, inspector, rewind, mixer,
                                    #  scene, replay, input, story,
                                    #  side_state, ai, nav, anim)
-  mitiru run --learn                # scene 窓を game memory タブで自動で開く (--inspect を知らなくてよい)
+  mitiru run --learn                # scene ウィンドウを game memory タブで自動で開く (--inspect を知らなくてよい)
 
 A standalone project ([build] kind = "standalone") runs its own exe instead
 of mitiru_host; arguments after -- go to that exe:
@@ -179,7 +179,7 @@ func warnIfNoAutoReflect(projectRoot string) {
 			return // 見つかった (AUTO/手動どちらでも可)
 		}
 	}
-	fmt.Fprintln(os.Stderr, "src/ に MITIRU_REFLECT_AUTO(YourGameType) が無いので、--learn で開く窓には何も表示されません。"+
+	fmt.Fprintln(os.Stderr, "src/ に MITIRU_REFLECT_AUTO(YourGameType) が無いので、--learn で開くウィンドウには何も表示されません。"+
 		"GameMemory の struct 定義の後ろにこの 1 行を足すと、すべてのフィールドが見えるようになります。")
 }
 
@@ -234,7 +234,7 @@ func runRun() error {
 	if runInspectPage != "" {
 		ic, err := startInspectorChild(cmd.Process.Pid, runInspectPage)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "--inspect の窓を開けませんでした。%v。\n", err)
+			fmt.Fprintf(os.Stderr, "--inspect のウィンドウを開けませんでした。%v。\n", err)
 		} else {
 			inspectorCmd = ic
 			console.Verbosef("Inspector pid: %d (will close when game exits)\n", ic.Process.Pid)
@@ -334,7 +334,7 @@ func startInspectorChild(gamePid int, page string) (*exec.Cmd, error) {
 	c.Stderr = os.Stderr
 	c.Dir = filepath.Dir(exePath)
 	if err := c.Start(); err != nil {
-		return nil, fmt.Errorf("窓を起動できません (%w)", err)
+		return nil, fmt.Errorf("ウィンドウを起動できません (%w)", err)
 	}
 	return c, nil
 }

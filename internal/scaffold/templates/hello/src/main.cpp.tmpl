@@ -2,7 +2,7 @@
 // 1 画面でいろいろ試せます: 画像スプライト・図形・物理(跳ねるボール)・パーティクル・
 // マウス入力、そして RML / RCSS (HTML / CSS の方言) の UI (ボタン・チェック・スライダー)。
 //
-// ゲームは「状態の struct + update + draw」だけ。絵は C++ (draw)、画面 UI は
+// ゲームは「状態の struct + update + draw」だけ。描画は C++ (draw)、画面 UI は
 // RML / RCSS (assets/ui/main.rml)。値は UI→C++→UI と往復します。
 // mitiru watch 中に数値や色を書き換えて保存すると、止めずにその場で反映されます。
 
@@ -23,7 +23,7 @@ constexpr int kBalls = 5;     // ボールの数
 constexpr int kParts = 96;    // パーティクルの最大数 (リング bufferで使い回す)
 
 struct Ball { float x, y, vx, vy, r; std::uint32_t col; };  // 物理ボール (flat POD)
-struct Part { float x, y, vx, vy, life; std::uint32_t col; }; // 粒 (life<=0 で消える)
+struct Part { float x, y, vx, vy, life; std::uint32_t col; }; // パーティクル (life<=0 で消える)
 
 }  // namespace
 
@@ -33,7 +33,7 @@ struct MyGame
     int   count  = 0;        // count ボタンの回数
     bool  locked = false;    // Lock チェック (物理を止める)
     bool  ready  = false;    // ボール初期化済みか
-    std::uint8_t _pad[2] = {};   // 暗黙の詰め物を残さない (状態をバイト単位で比べるため)
+    std::uint8_t _pad[2] = {};   // 暗黙のパディングを残さない (状態をバイト単位で比べるため)
     float speed  = 240.0f;   // speed スライダー = 重力の強さ (0..600)
     float curX   = 980.0f;   // マウス追従の赤い円(イージング後)
     float curY   = 360.0f;
@@ -117,7 +117,7 @@ struct MyGame
                 b.y  += b.vy * dt;
                 if (b.y + b.r > kBoxFloor)
                 {
-                    if (b.vy > 160.0f) { burst(b.x, kBoxFloor - b.r, b.col); } // 着地で粒が弾ける
+                    if (b.vy > 160.0f) { burst(b.x, kBoxFloor - b.r, b.col); } // 着地でパーティクルが弾ける
                     b.y = kBoxFloor - b.r; b.vy = -b.vy * 0.82f;
                 }
                 if (b.y - b.r < kBoxT)     { b.y = kBoxT + b.r;     b.vy = -b.vy * 0.6f; }
@@ -150,7 +150,7 @@ struct MyGame
         s.fillScreen(hex(0xEEF1F6));   // 明るい背景
 
         // ① 画像スプライト: 北斎「神奈川沖浪裏」(パブリックドメイン)。
-        //    assets/sprites/wave.png を貼る。自分の絵に差し替えても OK。
+        //    assets/sprites/wave.png を貼る。自分の画像に差し替えても OK。
         constexpr float kImgW = 512.0f;
         const float     kImgH = kImgW * 524.0f / 760.0f;   // wave.png の比 (760x524)
         s.drawRect({34.0f, 34.0f, kImgW + 16.0f, kImgH + 16.0f}, color::White);
@@ -171,7 +171,7 @@ struct MyGame
             s.fillCircle(b.x, b.y, b.r, hexa((b.col << 8) | 0xFF));
         }
 
-        // ④ パーティクル (ポンで弾ける。寿命で薄くなる)。
+        // ④ パーティクル (ポンで弾ける。ライフタイムで薄くなる)。
         for (int i = 0; i < kParts; ++i)
         {
             if (parts[i].life <= 0.0f) { continue; }

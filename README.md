@@ -53,8 +53,8 @@ mitiru run
 | `mitiru inspect [pid]` | 実行中の game を別の OS window に表示したツール画面で観察。`--inspectable input\|timetravel`、`--all` に対応 |
 | `mitiru replay <file>` | 記録済みの入力を決定論的に再生。`--test` で回帰判定、`--suite <dir>` で `*.mtrr` を一括判定 |
 | `mitiru renderer` / `audio` / `input` / `scene` | 各 subsystem を単独で起動 |
-| `mitiru ui` | ゲームを窓なしで回し、RML の UI ごと最後のフレームを PNG に撮る (`--frames` / `--input-script` / `--out`) |
-| `mitiru capture` | ビルドしたこのプロジェクトの host を窓なしで回し、`--every` フレームごとに PNG を `build/capture/` へ書く (`--frames` / `--script` / `--out`) |
+| `mitiru ui` | ゲームをウィンドウなしで回し、RML の UI ごと最後のフレームを PNG に撮る (`--frames` / `--input-script` / `--out`) |
+| `mitiru capture` | ビルドしたこのプロジェクトの host をウィンドウなしで回し、`--every` フレームごとに PNG を `build/capture/` へ書く (`--frames` / `--script` / `--out`) |
 | `mitiru view <glb>...` | glb / glTF のスキンモデルを、ゲームの DLL なしで並べて見る。エンジン自身の `mitiru_host` と `apps/mitiru_view` を使うので、プロジェクトの外でも動く (0.54.0 以降のエンジン)。`--clip NAME` でクリップを選び、`--toon` でトゥーン、`--check` で表 (大きさ・頂点・骨の数・クリップ名と長さ) と警告だけを出して止まる (終了コード 0 / 1 = 警告あり / 2 = 読めない)、`--capture-dir D` でウィンドウなしの DX12 撮影 |
 | `mitiru clip [rec.mtrr]` | ゲームで F11 を押して保存した録画 (`bug_*.mtrr`) を、このプロジェクトの host と DLL で再生して mp4 にする。録画を省くと一番新しい物を使う。`--gif` で GIF も、`--3d` で GPU の描画、`-o` で出力先。ffmpeg が PATH に無いときは AVI までで終わる |
 | `mitiru lint` | `assets/ui/main.rml` が引く変数を、C++ の `hud.set("view.x", ...)` と突き合わせる |
@@ -102,7 +102,7 @@ my-game/
 ├── src/
 │   └── main.cpp        # ゲーム本体
 └── assets/
-    └── ui/main.rml     # 画面 UI (RmlUi の RML / RCSS)。C++ の絵の上に重なる
+    └── ui/main.rml     # 画面 UI (RmlUi の RML / RCSS)。C++ が描いた画面の上に重なる
 ```
 
 ビルド時には、次のディレクトリとファイルが生成されます。いずれも `.gitignore` に登録されています。
@@ -235,7 +235,7 @@ host の環境変数 `MITIRU_RENDER_NEEDS` は、`legacy` で宣言を使わず�
 
 ### 自前の CMakeLists.txt を持つプロジェクト
 
-エンジンをライブラリとして取り込み、自分で exe を作るプロジェクトは `[build] kind = "standalone"` にします。`mitiru` は CMakeLists.txt を生成せず、`source` の CMake をそのまま configure と build して、`target` の exe を起動します。ビルドツリーは `build/` です。
+エンジンをライブラリとして組み込み、自分で exe を作るプロジェクトは `[build] kind = "standalone"` にします。`mitiru` は CMakeLists.txt を生成せず、`source` の CMake をそのまま configure と build して、`target` の exe を起動します。ビルドツリーは `build/` です。
 
 ```toml
 [project]
@@ -253,7 +253,7 @@ target = "desktop_world" # ビルドする CMake target。exe の名前でもあ
 
 engine は 3D の資産を初めて読むときに変換の cache を作る。FBX は `<x>.fbx.glb`、drawModel の世界のモデルは `<x>.clod`、材質と地形のテクスチャは BC 圧縮の `.dds` になり、元のファイルの隣に置かれる。シェーダーのコンパイル結果も残す。遊ぶ側でこれを作らせると、初回の起動が止まり、書けない場所 (Program Files など) に入れたときは毎回作り直しになる。
 
-`mitiru dist` は配布物を組んだあと、pack に畳む前に `data/mitiru_host.exe <game.dll> --bake-caches <一覧>` を窓なしの DX12 で走らせ、これらを配布物の中に作る。シェーダーは `data/shader_cache/` に入り、host はここを読むだけの置き場として使う。`.dds`・`.clod`・`.glb` は pack に入れずバラ置きで残る。
+`mitiru dist` は配布物を組んだあと、pack に畳む前に `data/mitiru_host.exe <game.dll> --bake-caches <一覧>` をウィンドウなしの DX12 で走らせ、これらを配布物の中に作る。シェーダーは `data/shader_cache/` に入り、host はここを読むだけの置き場として使う。`.dds`・`.clod`・`.glb` は pack に入れずバラ置きで残る。
 
 焼く資産の一覧は `assets/bake.txt` があればその行をそのまま使う。書式は 1 行 1 つで、`#` から後は読まない。パスはゲームが読むときと同じ書き方でよい。行の頭に `model:` (glTF / FBX をスキンのモデルとして)、`clod:` (drawModel の世界のモデル) を付けると種類を決められる。
 

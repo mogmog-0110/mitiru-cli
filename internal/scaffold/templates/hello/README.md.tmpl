@@ -16,20 +16,20 @@ Debug ビルド + `mitiru_host` 経由のゲーム起動まで一通り走りま
 mitiru watch
 ```
 
-`src/main.cpp` を保存 → 自動で DLL が再ビルド → ホストが新しい DLL を取り込む (ゲーム状態は保持)。
+`src/main.cpp` を保存 → 自動で DLL が再ビルド → ホストが新しい DLL を読み込む (ゲーム状態は保持)。
 
 ## 構成
 
 - `src/main.cpp` — ゲームコード (C++、DLL としてビルドされる)。画像・図形・アニメ・マウス入力を draw で描く
 - `assets/ui/main.rml` — 画面 UI (RML / RCSS のみ。タイトル・説明・ボタン/チェック/スライダー)
-- `assets/sprites/wave.png` — 画像スプライト (北斎「神奈川沖浪裏」、パブリックドメイン)。自分の絵に差し替え可
+- `assets/sprites/wave.png` — 画像スプライト (北斎「神奈川沖浪裏」、パブリックドメイン)。自分の画像に差し替え可
 - `mitiru.toml` — プロジェクト設定 (ウィンドウサイズ・使用エンジンバージョンなど)
 
 `CMakeLists.txt` を編集する必要はありません。`mitiru` CLI が裏で生成します。
 
 ## UI はスクリプトなし
 
-`assets/ui/main.rml` は RML / RCSS (HTML / CSS の方言) で、エンジンがゲームの絵の上に重ねて描きます。
+`assets/ui/main.rml` は RML / RCSS (HTML / CSS の方言) で、エンジンがゲームの画面の上に重ねて描きます。
 C++ から `hud.set` で名前付きの値を送り、RML 側は `{{"{{ }}"}}` と `data-*` 属性を書くだけで表示が同期します。
 スクリプト (購読や DOM 操作) は一切書きません。
 

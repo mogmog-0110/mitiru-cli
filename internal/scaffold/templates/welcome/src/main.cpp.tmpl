@@ -5,7 +5,7 @@
 // mitiru watch 中に数値や色を書き換えて保存すると、止めずにその場で反映されます。
 //
 // native draw は日本語フォントを積まない (mitiru.toml の atlas=none で高速起動) 方針なので、
-// 文字はすべて UI 側に置く。C++ は「絵」だけを描く。
+// 文字はすべて UI 側に置く。C++ は図形と画像だけを描く。
 
 #include <mitiru.hpp>
 #include <mitiru/module/AutoReflect.hpp>
@@ -68,7 +68,7 @@ struct MyGame
     bool  petalsOn = true;     // 桜を降らせるか (UI のチェック)
     bool  draining = false;    // 満タン後、0 へ減っている最中か
     bool  prevClick = false;
-    std::uint8_t _pad[1] = {};   // 暗黙の詰め物を残さない (状態をバイト単位で比べるため)
+    std::uint8_t _pad[1] = {};   // 暗黙のパディングを残さない (状態をバイト単位で比べるため)
 
     void init()
     {
@@ -137,7 +137,7 @@ struct MyGame
         // ── C++ から UI へ (hud.set → main.rml の data-model="view") ──
         hud.set("view.count", count);
         hud.set("view.speed", (int)speed);
-        hud.set("view.sakura", petalsOn);                 // チェックの印 (状態は C++ が持つ)
+        hud.set("view.sakura", petalsOn);                 // チェックマーク (状態は C++ が持つ)
         hud.set("view.gauge", (int)(gauge * 100.0f));   // ゲージ幅 % (data-style-width)
     }
 

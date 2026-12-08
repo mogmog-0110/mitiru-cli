@@ -5,7 +5,7 @@
 <style>
   /* 画面 (タイトル・説明・操作 UI) は RML / RCSS。C++ が hud.set した値を {{ }} で受け、
      ボタン・チェック・スライダーは dispatch(...) でその値を C++ (in.action) へ送る。スクリプトは書かない。
-     背景は透明で、下に C++ の draw() の絵 (画像・図形・円) が透ける。 */
+     背景は透明で、下に C++ の draw() が描いた画像・図形・円が透ける。 */
   body { pointer-events: none; color: #1c2433; }
 
   /* タイトルと説明 (画像の下)。RCSS は文字をグラデーションで塗れないので、グラデーションの中ほどの色 1 色で塗る */
@@ -25,7 +25,7 @@
   .btn:active { transform: translateY(1px); }
   .btn-pop { flex: 1; decorator: linear-gradient(180deg, #ff8a5b, #f4632f); box-shadow: #f4632f61 0px 3px 12px; }
 
-  /* Lock のチェック。印が付いているかは C++ が送る locked で決まる */
+  /* Lock のチェック。チェックマークが付いているかは C++ が送る locked で決まる */
   .check { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: bold; color: #334444;
            cursor: pointer; padding: 0px; background-color: transparent; }
   .check .box { width: 17px; height: 17px; border-radius: 4px; border: 2px #b8c2d3; background-color: #ffffff;
@@ -47,10 +47,10 @@
   .hint { position: absolute; left: 46px; bottom: 18px; font-size: 13px; color: #7a86a0; }
 </style>
 </head>
-<!-- C++ が draw() で描く絵の上に、この RML / RCSS が重なる -->
+<!-- C++ が draw() で描く画面の上に、この RML / RCSS が重なる -->
 <body data-model="view">
   <div class="title">Hello, MitiruEngine!</div>
-  <p class="lead"><b>C++</b> で絵を描き、<b>RML / RCSS</b> (HTML / CSS の方言) で画面 (UI) を作るフレームワークです。
+  <p class="lead"><b>C++</b> で画面に描き、<b>RML / RCSS</b> (HTML / CSS の方言) で画面 (UI) を作るフレームワークです。
      浮世絵・図形・跳ねるボール・パーティクル・追従する赤い円は C++、右下の UI は RML。
      つなぎのスクリプトは 1 行も書いていません。</p>
 

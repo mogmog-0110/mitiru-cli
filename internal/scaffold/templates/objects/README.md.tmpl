@@ -17,13 +17,13 @@ mitiru run
 mitiru watch
 ```
 
-`src/main.cpp` を保存 → 自動で DLL が再ビルド → ホストが新しい DLL を取り込みます。
+`src/main.cpp` を保存 → 自動で DLL が再ビルド → ホストが新しい DLL を読み込みます。
 進行データは保持され、場面は `build` で組み立て直されます。
 
 ## 構成
 
 - `src/main.cpp` — ゲームコード (C++、DLL としてビルドされる)
-- `assets/ui/main.rml` — UI (RML / RCSS。エンジンがゲームの絵の上に重ねて描く)
+- `assets/ui/main.rml` — UI (RML / RCSS。エンジンがゲームの画面の上に重ねて描く)
 - `mitiru.toml` — プロジェクト設定 (ウィンドウサイズなど)
 
 ## 決まりごと

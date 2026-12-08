@@ -5,7 +5,7 @@
 <style>
   /* 画面の文字と操作 UI は RML / RCSS。C++ が hud.set した値を {{ }} と data-style で受け、
      スライダー・チェック・ボタンは dispatch(...) で C++ (in.action) へ送る。スクリプトは書かない。
-     背景は透明で、下に C++ の draw() の絵 (赤富士・赤べこ・蛍・桜) が透ける。
+     背景は透明で、下に C++ の draw() が描いた赤富士・赤べこ・蛍・桜が透ける。
      半透明色は #rrggbbaa で書く (RCSS の rgba() のアルファは 0〜255 で数える)。 */
   body { pointer-events: none; color: #1d1d1f; }
 
@@ -40,7 +40,7 @@
                           border-radius: 11px; border: 2px #0a84ff; background-color: #ffffff; }
   input.range sliderarrowdec, input.range sliderarrowinc { width: 0px; height: 0px; }
 
-  /* 3 段目: チェック。印が付いているかは C++ が送る sakura で決まる */
+  /* 3 段目: チェック。チェックマークが付いているかは C++ が送る sakura で決まる */
   .check { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 18px;
            cursor: pointer; text-align: left; padding: 0px; background-color: transparent; }
   .check .box { width: 22px; height: 22px; border-radius: 5px; border: 2px #c4ccd8; background-color: #ffffff;
@@ -61,7 +61,7 @@
           background-color: #e2e7f0e0; color: #3a4048; font-size: 18px; text-align: center; padding: 7px 0px; }
 </style>
 </head>
-<!-- C++ が draw() で描く絵の上に、この RML / RCSS が重なる -->
+<!-- C++ が draw() で描く画面の上に、この RML / RCSS が重なる -->
 <body data-model="view">
   <div class="caption">葛飾北斎「凱風快晴」冨嶽三十六景</div>
 

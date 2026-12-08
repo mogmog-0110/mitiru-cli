@@ -52,7 +52,7 @@ func runCapture(frames, every int, outDir, script string) error {
 		return fmt.Errorf("capture: --script %q の場所が分かりません: %w", script, err)
 	}
 	if scriptAbs != "" && !fileExists(scriptAbs) {
-		return fmt.Errorf("capture: 入力の台本 %s がありません", scriptAbs)
+		return fmt.Errorf("capture: 入力のスクリプト %s がありません", scriptAbs)
 	}
 
 	result, err := runBuild()

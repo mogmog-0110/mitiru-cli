@@ -829,7 +829,7 @@ func resolveDistCheckRun() (distCheckRun, error) {
 		return run, fmt.Errorf("dist: --check-script %q の場所が分かりません: %w", distCheckScript, err)
 	}
 	if !fileExists(abs) {
-		return run, fmt.Errorf("dist: --check-script の台本 %s がありません", abs)
+		return run, fmt.Errorf("dist: --check-script のスクリプト %s がありません", abs)
 	}
 	run.Script = abs
 	return run, nil
